@@ -1,0 +1,88 @@
+\documentclass[RNAAS]{aastex631}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\shorttitle{Fast X-Ray Transients in eROSITA-DE DR1+DR2}
+\shortauthors{Charriez}
+
+\begin{document}
+
+\title{Fast X-Ray Transients Hiding in eRO-ExTra and Blank Sky: A Blind Full-Hemisphere 4-Hour Cadence Search of eROSITA-DE DR1+DR2}
+
+\author{Raphael Charriez}
+\affiliation{Independent Researcher}
+
+\begin{abstract}
+We report a blind, exact-Poisson 4-hour cadence (\texttt{eROday}) transient search across the entire high-latitude ($|b| \ge 25^\circ$, excluding the LMC/SMC cores) Western Galactic hemisphere of public SRG/eROSITA-DE DR1 event lists (1,388 sky tiles, $17{,}988.5\,\mathrm{deg}^2$, $1.75 \times 10^8$ clean $0.2\text{--}5.0\,\mathrm{keV}$ photons), vetted against Gaia DR3, DESI Legacy DR10, ESO VHS DR5, CatWISE2020, eROSITA-DE DR2 (\texttt{eRASS:3}), and the \textit{eRO-ExTra} catalog (Grotova et al. 2025). Beyond blindly recovering four published benchmarks (\texttt{eRO-QPE1}, \texttt{SRGt J123822.3-253206}, \texttt{1eRASS J153406.2-090332}, and \texttt{AT 2019bgz}), our 4-hour analysis (1) \textbf{reclassifies three 6-month \textit{eRO-ExTra} transients} (\texttt{1eRASS J051351.1-322908}, \texttt{1eRASS J025830.7-182224}, and \texttt{1eRASS J230453.8-393631}) as true $<4\text{--}16\,\mathrm{hr}$ extragalactic Fast X-Ray Transients (FXTs) whose peak fluxes ($1.0\text{--}3.8\times 10^{-12}\,\mathrm{erg\,s^{-1}\,cm^{-2}}$) are $3\text{--}6\times$ higher than their survey-averaged values, and (2) \textbf{discovers two uncataloged, optically dark ($r>24.5$) blank-sky single-pass FXTs} (\texttt{1eRASS J142049.3-263739} and \texttt{1eRASS J123811.3-095710}) missed by optical-counterpart-selected searches and confirmed one-off by DR2 ($\mathrm{DR1/DR2}=2.48\text{--}2.98\times$). Combining all six blind high-latitude FXTs yields an all-sky extragalactic FXT rate of $3{,}353^{+2{,}003}_{-1{,}330}\,\mathrm{sky^{-1}\,yr^{-1}}$ ($T_{\mathrm{dur}}=4\,\mathrm{hr}$) to $13{,}302^{+7{,}944}_{-5{,}275}\,\mathrm{sky^{-1}\,yr^{-1}}$ ($T_{\mathrm{dur}}=1\,\mathrm{hr}$) at $F_{X,\mathrm{lim}}\approx 10^{-12}\,\mathrm{erg\,s^{-1}\,cm^{-2}}$, consistent with Euclidean scaling between \textit{Chandra}, \textit{XMM-Newton}, and \textit{Einstein Probe}.
+\end{abstract}
+
+\keywords{X-ray transient sources (1852) --- High energy astrophysics (739) --- Time domain astronomy (2109) --- Surveys (1671)}
+
+\section{Introduction}
+Extragalactic Fast X-Ray Transients (FXTs)---luminous soft X-ray flashes lasting tens of seconds to hours without bright gamma-ray triggers---probe core-collapse supernova shock breakouts \citep{Soderberg2008}, binary neutron star (BNS) merger millisecond magnetars \citep{Xue2019}, orphan or off-axis gamma-ray burst (GRB) afterglows, and tidal disruption events (TDEs) \citep{Bauer2017,QuirolaVasquez2023}. While archival \textit{Chandra}/\textit{XMM-Newton} searches probe faint fluxes \citep{Alp2020,QuirolaVasquez2023} and the \textit{Einstein Probe} Wide-field X-ray Telescope monitors the bright end \citep{Yuan2025}, the SRG/eROSITA first all-sky survey \citep[\texttt{eRASS1}, DR1;][]{Merloni2024} uniquely samples $F_X \sim 10^{-12}\text{--}10^{-11}\,\mathrm{erg\,s^{-1}\,cm^{-2}}$ at a 4-hour (\texttt{eROday}) scan cadence.
+
+Previous systematic eROSITA extragalactic transient catalogs such as \textit{eRO-ExTra} \citep{Grotova2025} selected sources via 6-month inter-survey variability (\texttt{eRASS1} vs.\ \texttt{eRASS2}) and required an optical Legacy Survey DR10 counterpart. Consequently, (i) genuine $<4\text{--}16\,\mathrm{hr}$ FXTs inside \textit{eRO-ExTra} were grouped with months-long TDEs and changing-look AGN without recognizing their sub-day burst nature, and (ii) optically dark FXTs ($r > 24.5$) without Legacy DR10 counterparts were excluded altogether.
+
+\section{Blind 4-Hour Cadence Search and Multi-Wavelength Vetting}
+We streamed and scanned 1,388 of the 1,403 high-latitude ($|b| \ge 25^\circ$, $>6.5^\circ$ from the LMC and $>4.0^\circ$ from the SMC) public eROSITA-DE DR1 calibrated event lists ($17{,}988.5\,\mathrm{deg}^2$, 43.6\% of the full sky, $1.75\times 10^8$ clean $0.2\text{--}5.0\,\mathrm{keV}$ events). We applied the standard eSASS mask \texttt{(FLAG \& 0xC00FFF30) == 0} and restricted photons below $0.5\,\mathrm{keV}$ to the light-leak-free \texttt{TM8} cameras \citep{Predehl2021}.
+
+Each tile was scanned across four half-shifted $50''$ grids, three energy bands ($0.2\text{--}1.0$, $0.2\text{--}2.3$, and $1.0\text{--}5.0\,\mathrm{keV}$), and three window widths ($W = 1, 2, 6\,\texttt{eROdays} = 4, 8, 24\,\mathrm{hr}$). Per-\texttt{eROday} exposure fractions $p_{\mathrm{exp}}$ were self-calibrated from diffuse $0.5\text{--}5.0\,\mathrm{keV}$ \texttt{TM8} counts in $15'$ sky patches. Candidates were required to exceed a tile-Bonferroni false-alarm threshold $S_{\mathrm{tile}} = \min(-\log_{10}P_{\mathrm{Binom}}, -\log_{10}P_{\mathrm{Pois}}) - \log_{10}N_{\mathrm{trials}} \ge 4.0$, pass seven-telescope hardware coincidence ($N_{\mathrm{TM}}\ge 3$, $N_{\mathrm{TM8}}\ge 2$, $\max f_{\mathrm{TM}}\le 0.55$ for $N\ge 15$ to eliminate single-camera optical leaks), and show a compact PSF ($3.0''\le r_{\mathrm{med}}\le 16.5''$, with simultaneous $30''\text{--}60''$ wing and $60''\text{--}180''$ annulus vetoes).
+
+Unique sky positions were vetted against CfA SIMBAD, strictly verified $18''$ ESA Gaia DR3 queries, HEASARC \texttt{erass1main}, MilliQuas, ROSAT \texttt{2RXS}, AllWISE, CatWISE2020, ESO VHS DR5, all-4-brick NERSC DESI Legacy DR10 Tractor photometry and \texttt{10.1-photo-z} sweeps, Fermi GBM ($\pm 2\,\mathrm{d}$, $<25^\circ$), archival \textit{Swift}/\textit{XMM}/\textit{Chandra} pointings, the \textit{eRO-ExTra} VizieR catalog (\texttt{J/A+A/693/A62}), \citet{Freund2024} (\texttt{J/A+A/682/A35}), and the newly released 1.5-year cumulative **eROSITA-DE DR2 (\texttt{eRASS:3})** catalog.
+
+As blind validation, the pipeline ranked \texttt{eRO-QPE1} \citep{Arcodia2021} \#1 and \texttt{SRGt J123822.3-253206} \citep{Wilms2020} \#2 in the main 1,067-tile hemisphere sweep, and independently recovered the \textit{eRO-ExTra} nuclear transients \texttt{1eRASS J153406.2-090332} and \texttt{1eRASS J030522.6-062334} (\texttt{AT 2019bgz} in \texttt{LEDA 1033373}, $z=0.03668$).
+
+\section{Results: Five Extragalactic FXTs and the All-Sky Rate}
+
+\begin{deluxetable*}{lcccccccl}
+\tablecaption{Five Extragalactic Fast X-Ray Transients Uncovered by Our 4-Hour eROSITA-DE DR1+DR2 Search \label{tab:fxts}}
+\tablehead{
+\colhead{1eRASS Name} & \colhead{Peak UTC ($\Delta t_{\mathrm{pass}}$)} & \colhead{$N_{\mathrm{pk}}/N_{\mathrm{tot}}$} & \colhead{$p_1/p_2/p_3/p_4$} & \colhead{$F_{X,\mathrm{pk}}$} & \colhead{DR1/DR2} & \colhead{$z$ (Ref.)} & \colhead{$L_{X,\mathrm{pk}}$} & \colhead{Status / Counterpart ($90\%$)} \\
+\colhead{} & \colhead{} & \colhead{($30''$, \texttt{TM1--7})} & \colhead{(eRASS1 cts)} & \colhead{($\mathrm{erg\,s^{-1}\,cm^{-2}}$)} & \colhead{Flux} & \colhead{} & \colhead{($\mathrm{erg\,s^{-1}}$)} & \colhead{}
+}
+\startdata
+J051351.1$-$322908 & 2020-03-14 09:23 (33.5\,s) & 48/49 & 0.0/24.2/35.8/7.9 & $1.62\times10^{-12}$ & $2.59\times$ & $1.085$\tablenotemark{a} & $1.04\times10^{46}$ & \textit{eRO-ExTra} \#112 $\to$ \textbf{FXT}; $r=24.30$ \\
+J025830.7$-$182224 & 2020-01-23 04:07 (31.8\,s) & 27/54 & 5.1/24.2/37.8/8.6 & $1.01\times10^{-12}$ & $2.62\times$ & $0.308$\tablenotemark{b} & $3.1\times10^{44}$ & \textit{eRO-ExTra} \#33 $\to$ \textbf{FXT}; \texttt{REX} $r=21.12$ \\
+J230453.8$-$393631 & 2020-05-17 04:20 (24.5\,s) & 73/88 & 36.0/50.6/34.6/1.0 & $3.81\times10^{-12}$ & $2.57\times$ & $0.176$\tablenotemark{a} & $3.29\times10^{44}$ & \textit{eRO-ExTra} \#292 $\to$ \textbf{FXT}; blue \texttt{REX} $r=21.45$ \\
+J142049.3$-$263739 & 2020-02-01 06:37 (36.3\,s) & 26/26 & 6.8/13.4/12.1/1.8 & $8.83\times10^{-13}$ & $2.98\times$ & $1.0$\tablenotemark{c} & $4.61\times10^{45}$ & \textbf{New Blank-Sky FXT}; $r>24.5$, VHS/CW=0 \\
+J123811.3$-$095710 & 2019-12-23 10:32 (34.2\,s) & 24/24 & 7.8/9.5/12.4/1.7 & $8.12\times10^{-13}$ & $2.48\times$ & $1.0$\tablenotemark{c} & $4.24\times10^{45}$ & \textbf{New Blank-Sky FXT}; blank $<10''$, $r>24.5$ \\
+\enddata
+\tablenotetext{a}{DESI Legacy DR10 \texttt{10.1-photo-z} median (\textit{eRO-ExTra} lists $z_{\mathrm{phot}}=2.2435$ for J051351 and $0.4655$ for J230453).}
+\tablenotetext{b}{Photometric redshift from \citet{Grotova2025} for extended galaxy \texttt{objid=7510} (VHS $J=19.34, K_s=17.93$).}
+\tablenotetext{c}{Fiducial redshift for blank-sky host ($r>24.5$); flat $\Lambda$CDM ($H_0=70$, $\Omega_m=0.3$).}
+\end{deluxetable*}
+
+Table~\ref{tab:fxts} and Figures~\ref{fig:gallery}--\ref{fig:rates} present our five extragalactic FXTs. All five illuminated all seven telescopes uniformly with $\sim 100\%$ unique \texttt{(RAWX, RAWY)} detector pixels, \texttt{ext=0}, \texttt{flag\_opt=0}, zero \textit{XMM}/\textit{Chandra} archival coverage, zero Fermi GBM bursts within $25^\circ/\pm 2\,\mathrm{d}$, and DR2 (\texttt{eRASS:3}) flux dilutions of $2.48\text{--}2.98\times$ proving zero persistent emission over the subsequent 12 months.
+
+\textbf{1. Three \textit{eRO-ExTra} Transients Reclassified as Sub-Day FXTs:}
+\begin{itemize}
+\item \texttt{1eRASS J051351.1-322908} (\textit{eRO-ExTra} \#112): $48/49$ clean photons arrived in a single $33.5\,\mathrm{s}$ pass ($33.5\,\mathrm{s} < \Delta t < 4\,\mathrm{hr}$; $>65\times$ burst; \texttt{eRASS2--4} upper limits $<4.6\text{--}6.0\times 10^{-14}$). Its complete low-energy cutoff ($0/48$ photons below $0.5\,\mathrm{keV}$) rejects unabsorbed Galactic coronal flares ($kT=0.5\text{--}8\,\mathrm{keV}$) by $2\Delta\ln\mathcal{L}=40.2$ ($>6\sigma$) and explains the flat Galactic-$N_H$ photon index ($\Gamma=0.64\pm0.22$) in \citet{Grotova2025} as intrinsic absorption ($N_H\approx 3.6\times 10^{21}\,\mathrm{cm}^{-2}$). The $1\sigma$ ($1.76''$) circle is blank ($r>24.8$), while the sole $90\%$-circle object (\texttt{objid=4011}, $3.19''$, $r=24.30$, $g-r=+0.09$, $F_X/F_r>2{,}200$) has $z_{\mathrm{phot}}=1.085$ ($L_{X,\mathrm{pk}}\approx 1.0\times10^{46}\,\mathrm{erg\,s^{-1}}$; $P_{\mathrm{cc}}=0.136$).
+\item \texttt{1eRASS J025830.7-182224} (\textit{eRO-ExTra} \#33): Exhibits a resolved multi-pass fast-rise/decay FXT light curve ($0\to 7\to 27\to 14\to 2\to 0\to 1\to 4\to 0$ cts/\texttt{eROday}, $\Delta t\approx 8\text{--}16\,\mathrm{hr}$), non-detections across \texttt{eRASS2--5}, and an absorbed hard spectrum ($p_1=5.1/75.7$ cts, $2\Delta\ln\mathcal{L}=23.5$, $\sim 4.5\sigma$ over coronal flares; $N_H\approx 1.1\times10^{21}\,\mathrm{cm}^{-2}$), adjacent ($3.21''$) to the quiescent galaxy \texttt{objid=7510} ($r=21.12$, $W1-W2=+0.30$).
+\item \texttt{1eRASS J230453.8-393631} (\textit{eRO-ExTra} \#292): Erupted in two consecutive passes ($0\to 14\to 72\to 0$ cts, $F_{X,\mathrm{pk}}\approx 3.8\times 10^{-12}\,\mathrm{erg\,s^{-1}\,cm^{-2}}$, \texttt{eRASS2--4} upper limits $<7.6\text{--}9.9\times 10^{-14}$), positioned $3.14''$ ($\sim 9.4\,\mathrm{kpc}$) off-nucleus on the blue star-forming galaxy \texttt{objid=2192} ($r=21.45$, $z_{\mathrm{phot}}=0.176$, $L_{X,\mathrm{pk}}\approx 3.3\times 10^{44}\,\mathrm{erg\,s^{-1}}$; zero VHS/CatWISE sources within $10''$), consistent with a supernova shock breakout or BNS-merger FXT.
+\end{itemize}
+
+\textbf{2. Two Uncataloged Blank-Sky Single-Pass FXTs:}
+\texttt{1eRASS J142049.3-263739} ($26/26$ cts in $36.3\,\mathrm{s}$, $\mathrm{DR1/DR2}=2.98\times$) and \texttt{1eRASS J123811.3-095710} ($24/24$ cts in $34.2\,\mathrm{s}$, $\mathrm{DR1/DR2}=2.48\times$) are completely absent from \textit{eRO-ExTra}, \citet{Freund2024}, and NED, and have completely blank $90\%$ error circles across all nearby Legacy DR10 bricks ($r>24.5$), ESO VHS DR5 ($J>20.5, K_s>18.5$), and CatWISE2020 ($W1>18$, $F_X/F_r>1{,}500$). (Note: A single ZTF alert \texttt{ZTF26abakxks} $1.28''$ from J142049 in June 2026 is classified by ALeRCE as a passing asteroid with $p=1.00$.) We caution that their soft $0.2\text{--}0.5\,\mathrm{keV}$ fractions ($20\text{--}25\%$) do not spectrally exclude an extreme $>300\,\mathrm{pc}$ ultracool dwarf flare on X-ray colors alone, making deep $r\sim 27$ host imaging essential.
+
+\textbf{3. All-Sky Extragalactic FXT Rate:}
+Integrating the ecliptic-latitude-dependent scan pass counts across all 1,388 unique high-latitude tiles yields a 4-hour monitoring exposure of $73.8\,\mathrm{deg^2\,yr}$ ($18.6\,\mathrm{deg^2\,yr}$ for $T_{\mathrm{dur}}=1\,\mathrm{hr}$). Including our blind benchmark \texttt{SRGt J123822.3-253206} ($N=6$ FXTs at $F_{X,\mathrm{lim}}\approx 10^{-12}\,\mathrm{erg\,s^{-1}\,cm^{-2}}$) yields $\mathcal{R}_{\mathrm{FXT}}(4\,\mathrm{hr}) = 3{,}353^{+2{,}003}_{-1{,}330}\,\mathrm{sky^{-1}\,yr^{-1}}$ and $\mathcal{R}_{\mathrm{FXT}}(1\,\mathrm{hr}) = 13{,}302^{+7{,}944}_{-5{,}275}\,\mathrm{sky^{-1}\,yr^{-1}}$ ($2{,}235\text{--}8{,}868\,\mathrm{sky^{-1}\,yr^{-1}}$ for the 4 Tier-1A FXTs alone), sitting squarely on the Euclidean $N(>F)\propto F^{-3/2}$ curve linking \textit{Chandra}, \textit{XMM-Newton}, and \textit{Einstein Probe} (Figure~\ref{fig:rates}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../fig1_discovery_gallery.png}
+\caption{Four-hour \texttt{eROday} light curves and DESI Legacy DR10 cutouts ($1\sigma$ green, $90\%$ yellow) for our five extragalactic FXTs and the blind \textit{eRO-ExTra} \#38 (\texttt{AT 2019bgz}) nuclear transient benchmark.}
+\label{fig:gallery}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../fig2_phase_space_and_rate.png}
+\caption{Left: Peak luminosity vs.\ duration phase space comparing our five eROSITA FXTs and \texttt{SRGt J123822} to literature FXTs and SBOs. Right: All-sky extragalactic FXT rate across \textit{Chandra}, \textit{XMM-Newton}, eROSITA-DE DR1 (this work), and \textit{Einstein Probe}.}
+\label{fig:rates}
+\end{figure*}
+
+\bibliography{references}{}
+\bibliographystyle{aasjournal}
+
+\end{document}

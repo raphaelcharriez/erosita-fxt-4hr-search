@@ -1,0 +1,262 @@
+{
+  "vizier_table_hits": {
+    "T1_J051351": [],
+    "F4_J025830": [],
+    "F3_J230453": [],
+    "F6_J142049": [],
+    "F5_J123811": [],
+    "F9_LEDA1033373": [],
+    "E1_ESO118_37": []
+  },
+  "sdss_leda1033373": [
+    {
+      "TableName": "Table1",
+      "Rows": [
+        {
+          "specObjID": 515805401086715904,
+          "ra": 46.344456,
+          "dec": -6.3927354,
+          "z": 0.03668395,
+          "zErr": 1.564163e-05,
+          "class": "GALAXY",
+          "subClass": "",
+          "h_alpha_flux": 45.46148,
+          "h_alpha_flux_err": 3.254594,
+          "h_beta_flux": 12.12144,
+          "oiii_5007_flux": 44.09724,
+          "nii_6584_flux": 29.61673,
+          "h_alpha_eqw": -1.584121,
+          "bptclass": 5,
+          "lgm_tot_p50": 10.22227,
+          "sfr_tot_p50": -1.271125
+        }
+      ]
+    },
+    {
+      "TableName": "SqlQuery",
+      "Rows": [
+        {
+          "query": "SELECT TOP 3 s.specObjID, s.ra, s.dec, s.z, s.zErr, s.class, s.subClass, l.h_alpha_flux, l.h_alpha_flux_err, l.h_beta_flux, l.oiii_5007_flux, l.nii_6584_flux, l.h_alpha_eqw, g.bptclass, g.lgm_tot_p50, g.sfr_tot_p50 FROM SpecObj AS s LEFT JOIN galSpecExtra AS g ON s.specObjID = g.specObjID LEFT JOIN galSpecLine AS l ON s.specObjID = l.specObjID WHERE s.ra BETWEEN 46.340 AND 46.349 AND s.dec BETWEEN -6.397 AND -6.388"
+        }
+      ]
+    }
+  ],
+  "ztf": {
+    "F4_J025830": {
+      "alerce": [],
+      "irsa_ztf": {
+        "zr": {
+          "n_tot": 40,
+          "med_all": 20.979,
+          "min_all": 20.506,
+          "n_near_90d": 0,
+          "med_near": null,
+          "min_near": null,
+          "med_base": 20.979
+        },
+        "zi": {
+          "n_tot": 8,
+          "med_all": 20.388,
+          "min_all": 19.821,
+          "n_near_90d": 0,
+          "med_near": null,
+          "min_near": null,
+          "med_base": 20.388
+        },
+        "zg": {
+          "n_tot": 2,
+          "med_all": 21.672,
+          "min_all": 21.355,
+          "n_near_90d": 0,
+          "med_near": null,
+          "min_near": null,
+          "med_base": 21.672
+        }
+      }
+    },
+    "F6_J142049": {
+      "alerce": [
+        {
+          "oid": "ZTF26abakxks",
+          "ndethist": "1",
+          "ncovhist": 785,
+          "mjdstarthist": 61199.27495370014,
+          "mjdendhist": 61199.27495370014,
+          "corrected": false,
+          "stellar": false,
+          "ndet": 1,
+          "g_r_max": null,
+          "g_r_max_corr": null,
+          "g_r_mean": null,
+          "g_r_mean_corr": null,
+          "firstmjd": 61199.27495370014,
+          "lastmjd": 61199.27495370014,
+          "deltajd": 0.0,
+          "meanra": 215.2061492,
+          "meandec": -26.6275959,
+          "sigmara": 0.011186452582478523,
+          "sigmadec": 0.009999999776482582,
+          "class": null,
+          "classifier": null,
+          "probability": null,
+          "step_id_corr": "27.5.7a32.dev1"
+        }
+      ]
+    },
+    "F5_J123811": {
+      "alerce": [],
+      "irsa_ztf": []
+    },
+    "F9_LEDA1033373": {
+      "alerce": [
+        {
+          "oid": "ZTF19aafpyse",
+          "ndethist": "57",
+          "ncovhist": 348,
+          "mjdstarthist": 58507.16783560021,
+          "mjdendhist": 58757.419444399886,
+          "corrected": true,
+          "stellar": false,
+          "ndet": 16,
+          "g_r_max": -1.11623,
+          "g_r_max_corr": 0.143803,
+          "g_r_mean": 0.14683723,
+          "g_r_mean_corr": 0.4850996,
+          "firstmjd": 58509.19069440011,
+          "lastmjd": 58757.419444399886,
+          "deltajd": 248.22874999977648,
+          "meanra": 46.344481125,
+          "meandec": -6.3927708375,
+          "sigmara": 6.442304453150295e-05,
+          "sigmadec": 0.00011572053620671484,
+          "class": null,
+          "classifier": null,
+          "probability": null,
+          "step_id_corr": "corr_bulk_0.0.1"
+        },
+        {
+          "oid": "ZTF19aajxhpm",
+          "ndethist": "50",
+          "ncovhist": 318,
+          "mjdstarthist": 58507.16783560021,
+          "mjdendhist": 58717.44103009999,
+          "corrected": true,
+          "stellar": false,
+          "ndet": 7,
+          "g_r_max": null,
+          "g_r_max_corr": null,
+          "g_r_mean": null,
+          "g_r_mean_corr": null,
+          "firstmjd": 58694.462523099966,
+          "lastmjd": 58717.44103009999,
+          "deltajd": 22.978507000021636,
+          "meanra": 46.34447968571429,
+          "meandec": -6.392732514285713,
+          "sigmara": 7.690772454847338e-05,
+          "sigmadec": 6.642510641223658e-05,
+          "class": null,
+          "classifier": null,
+          "probability": null,
+          "step_id_corr": "corr_bulk_0.0.1"
+        }
+      ],
+      "irsa_ztf": {
+        "zg": {
+          "n_tot": 501,
+          "med_all": 18.076,
+          "min_all": 17.45,
+          "n_near_90d": 22,
+          "med_near": 18.009,
+          "min_near": 17.849,
+          "med_base": 18.08
+        },
+        "zr": {
+          "n_tot": 597,
+          "med_all": 17.197,
+          "min_all": 16.697,
+          "n_near_90d": 28,
+          "med_near": 17.176,
+          "min_near": 16.859,
+          "med_base": 17.198
+        },
+        "zi": {
+          "n_tot": 94,
+          "med_all": 16.79,
+          "min_all": 16.507,
+          "n_near_90d": 0,
+          "med_near": null,
+          "min_near": null,
+          "med_base": 16.79
+        }
+      }
+    }
+  },
+  "ned": {
+    "T1_J051351": [
+      {
+        "name": "eRASS1 J051351.1-322908",
+        "type": "XrayS",
+        "z": "2.243500",
+        "sep_am": ""
+      },
+      {
+        "name": "WISEA J051351.17-322901.3",
+        "type": "IrS",
+        "z": "",
+        "sep_am": ""
+      }
+    ],
+    "F4_J025830": [
+      {
+        "name": "eRASS1 J025830.7-182224",
+        "type": "XrayS",
+        "z": "0.308000",
+        "sep_am": ""
+      }
+    ],
+    "F3_J230453": [
+      {
+        "name": "eRASS1 J230453.8-393631",
+        "type": "XrayS",
+        "z": "0.465500",
+        "sep_am": ""
+      },
+      {
+        "name": "GALEXMSC J230454.26-393632.8",
+        "type": "UvS",
+        "z": "",
+        "sep_am": ""
+      }
+    ],
+    "F6_J142049": [],
+    "F5_J123811": [],
+    "F9_LEDA1033373": [
+      {
+        "name": "WISEA J030522.67-062333.8",
+        "type": "G",
+        "z": "0.036684",
+        "sep_am": "17.1g"
+      },
+      {
+        "name": "eRASS1 J030522.6-062334",
+        "type": "XrayS",
+        "z": "0.036680",
+        "sep_am": ""
+      }
+    ],
+    "E1_ESO118_37": [
+      {
+        "name": "WISEA J044218.48-601433.2",
+        "type": "IrS",
+        "z": "0.066302",
+        "sep_am": "0.45"
+      },
+      {
+        "name": "ESO 118-IG 037",
+        "type": "G",
+        "z": "",
+        "sep_am": "16.09"
+      }
+    ]
+  }
+}
